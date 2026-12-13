@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wasmtime
+  version: "51.0.0"
+
+package:
+  name: ${{ name }}-py
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wasmtime/wasmtime-${{ version }}.tar.gz
+  sha256: 36f2c67d8d951b1724d64d7a0f5a6c5464cc404e416e6325dd766d278fecacf9
+
+build:
+  number: 1
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - ${{ compiler('rust') }}
+    - cargo-bundle-licenses
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - setuptools-git-versioning >=2.0,<3
+    - wheel
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - wasmtime
+      pip_check: true
+
+about:
+  summary: A WebAssembly runtime powered by Wasmtime
+  description: |
+    Python embedding of Wasmtime, a fast and secure runtime for WebAssembly.
+    Wasmtime is a standalone runtime for WebAssembly, using Cranelift as its
+    code generator. It runs WebAssembly code outside of the web browser and
+    can be used both as a command-line utility or as an embedded runtime.
+  license: Apache-2.0 WITH LLVM-exception
+  license_file: LICENSE
+  homepage: https://github.com/bytecodealliance/wasmtime-py
+  repository: https://github.com/bytecodealliance/wasmtime-py
+  documentation: https://docs.wasmtime.dev/lang-python.html
+
+extra:
+  recipe-maintainers:
+    - rxm7706
