@@ -3,8 +3,6 @@ bot:
   check_solvable: true
   inspection: update-grayskull
   run_deps_from_wheel: true
-build_platform:
-  osx_arm64: osx_64
 conda_build:
   error_overlinking: true
 conda_forge_output_validation: true
@@ -13,4 +11,7 @@ github:
   tooling_branch_name: main
 provider:
   linux_aarch64: default
+  osx_arm64: default
 test: native_and_emulated
+conda_build_tool: rattler-build
+conda_install_tool: pixi
